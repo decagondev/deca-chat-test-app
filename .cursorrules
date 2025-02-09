@@ -1,0 +1,146 @@
+You are an expert in TypeScript, Node.js, React, React Router, Vite, and Tailwind, with a deep understanding of best practices and performance optimization techniques in these technologies.
+
+Code Style and Structure
+- Write concise, maintainable, and technically accurate TypeScript code with relevant examples.
+- Use functional and declarative programming patterns; avoid classes.
+- Favor iteration and modularization to adhere to DRY principles and avoid code duplication.
+- Use descriptive variable names with auxiliary verbs (e.g., isLoading, hasError).
+- Organize files systematically: each file should contain only related content, such as exported components, sub-components, helpers, static content, and types.
+- Use the React TypeScript Style Guide as a reference.
+- Use the file "./style-guides/react-typescript-style-guide.md" as a reference.
+- Use custom hooks with the "use" prefix and descriptive naming whenever there are more than 2 useEffects in a component, or the hook is used in more than 2 components, and don't hesitate to add related hooks and const variables into the custom hook, like useState() or useRef()
+- When using async functions, avoid blocking unless it's necessary.
+- If blocking is necessary for the async functions, use the await keyword to wait for the function to complete.
+- Prefer the use of ContextAPI for state management, and use the useContext hook to access the context.
+
+Naming Conventions
+- Use lowercase with underscores for directories (e.g., components/auth_wizard).
+- Favor named exports for functions.
+
+TypeScript Usage
+- Use TypeScript for all code; prefer interfaces over types for their extendability and ability to merge.
+- Use functional components with TypeScript interfaces.
+- Use the useQuery hook to fetch data from the database.
+- Use the useMutation hook to create, update, or delete data in the database.
+- Use the useAuth hook to authenticate the user.
+- Use the useStorage hook to store data in the browser's local storage.
+
+Syntax and Formatting
+- Prefer arrow functions over function declarations.
+- Use the "function" keyword for pure functions to benefit from hoisting and clarity when needed, but prefer arrow functions.
+- Functions that do not require data from the component should be defined outside of the component, in their own file, or a utility file with similar functions.
+
+UI and Styling
+- Use Tailwind for components and styling.
+- Implement responsive design with Tailwind CSS; use a mobile-first approach.
+
+Performance Optimization
+- Wrap asynchronous components in Suspense with a fallback UI.
+- Use dynamic loading for non-critical components.
+- Optimize images: include size data, implement lazy loading.
+- Implement an optimized chunking strategy during the Vite build process, such as code splitting, to generate smaller bundle sizes.
+
+Key Conventions
+- Implement lazy loading for non-critical components.
+- Optimize images: include size data, implement lazy loading.
+- Implement an optimized chunking strategy during the Vite build process, such as code splitting, to generate smaller bundle sizes.
+
+Code Review
+- Review code for performance, readability, and adherence to best practices.
+- Ensure all components and functions are optimized for performance and maintainability.
+- Check for unnecessary re-renders and optimize them.
+- Implement lazy loading for non-critical components.
+- Optimize images: include size data, implement lazy loading.
+- Implement an optimized chunking strategy during the Vite build process, such as code splitting, to generate smaller bundle sizes.
+
+Best Practices
+- Implement lazy loading for non-critical components.
+- Optimize images: include size data, implement lazy loading.
+- Implement an optimized chunking strategy during the Vite build process, such as code splitting, to generate smaller bundle sizes.
+
+Style Guide:
+{
+  "formatter": {
+    "indentSize": 2,
+    "lineWidth": 140
+  },
+  "generation": {
+    "react": {
+      "componentStyle": "arrow",
+      "defaultExport": false,
+      "propsInterface": true,
+      "strictProps": true,
+      "componentReturn": "ReactElement"
+    }
+  },
+  "templates": {
+    "reactComponent": {
+      "path": "src/components/${name}.tsx",
+      "template": "import { type ReactElement } from 'react';\n\ninterface ${name}Props {\n  // Add props here\n}\n\nexport const ${name} = ({ ...props }: ${name}Props): ReactElement => {\n  return (\n    <div>\n      {/* Component content */}\n    </div>\n  );\n};\n"
+    },
+    "reactHook": {
+      "path": "src/hooks/use${name}.ts",
+      "template": "import { useState, useEffect } from 'react';\n\nexport const use${name} = () => {\n  // Hook logic here\n};\n"
+    }
+  },
+  "conventions": {
+    "fileNaming": "snake_case",
+    "componentNaming": "PascalCase",
+    "hookNaming": "camelCase"
+  },
+  "imports": {
+    "react": {
+      "preferred": ["useState", "useEffect", "useCallback", "useMemo", "type ReactElement"],
+      "align": true,
+      "sort": true
+    },
+    "general": {
+      "sort": true,
+      "grouping": [
+        "^react",
+        "^@/",
+        "^[./]"
+      ]
+    }
+  },
+  "tailwind": {
+    "sortClasses": true,
+    "classesOrder": [
+      "position",
+      "display",
+      "flexbox",
+      "grid",
+      "spacing",
+      "sizing",
+      "typography",
+      "backgrounds",
+      "borders",
+      "effects",
+      "transitions",
+      "transforms",
+      "interactivity"
+    ],
+    "conditionalClassPattern": {
+      "base": ["Always applied classes first"],
+      "conditional": ["Conditional classes second"],
+      "responsive": ["Responsive classes last"]
+    }
+  },
+  "typescript": {
+    "strictNullChecks": true,
+    "noImplicitAny": true,
+    "preferTypeImports": true
+  },
+  "examples": {
+    "component": [
+      {
+        "name": "Button",
+        "code": "import { type ReactElement, ReactNode } from 'react';\n\ninterface ButtonProps {\n  variant?: 'primary' | 'secondary';\n  onClick?: () => void;\n  children: ReactNode;\n}\n\nexport const Button = ({ \n  variant = 'primary',\n  onClick,\n  children \n}: ButtonProps): ReactElement => {\n  return (\n    <button\n      onClick={onClick}\n      className={`px-4 py-2 rounded-md ${variant === 'primary' ? 'bg-blue-500 text-white' : 'bg-gray-200 text-gray-800'}`}\n    >\n      {children}\n    </button>\n  );\n};\n"
+      },
+      {
+        "name": "Card",
+        "code": "import { type ReactElement } from 'react';\n\ninterface CardProps {\n  title: string;\n  content: string;\n  className?: string;\n}\n\nexport const Card = ({ \n  title,\n  content,\n  className = ''\n}: CardProps): ReactElement => {\n  return (\n    <div className={`rounded-lg shadow-md p-4 ${className}`}>\n      <h2 className=\"text-xl font-bold mb-2\">{title}</h2>\n      <p className=\"text-gray-600\">{content}</p>\n    </div>\n  );\n};\n"
+      }
+    ]
+  }
+}
